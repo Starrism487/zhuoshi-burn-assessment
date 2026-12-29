@@ -1,0 +1,23 @@
+{
+  "version": "online-1.1",
+  "model": "qwen3-vl-plus",
+  "temperature": 0.15,
+  "top_p": 0.8,
+  "top_k": 5,
+  "minimum_similarity": 0.45,
+  "rule_weight": 0.65,
+  "image_weight": 0.35,
+  "session_max_calls": 3,
+  "process_daily_max_calls": 100,
+  "session_history_limit": 10,
+  "show_case_images": false,
+  "retention": "session_memory_only",
+  "public_pages": [
+    "首页",
+    "图像辅助分析",
+    "历史分析记录",
+    "了解陶氏外治法",
+    "使用帮助"
+  ],
+  "model_revision": "9f341de24bfb00180f1b847274256e9b65a3a32e"
+}

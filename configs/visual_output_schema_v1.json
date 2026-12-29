@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "burn_visual_output_v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "quality",
+    "observation_summary",
+    "primary_grade_prediction",
+    "grade_confidence",
+    "mixed_depth_flag",
+    "uncertainty_reason",
+    "visual_features"
+  ],
+  "properties": {
+    "schema_version": {"const": "visual_v1"},
+    "quality": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["usable", "focus", "exposure", "color_fidelity", "occlusion", "reason"],
+      "properties": {
+        "usable": {"enum": ["是", "否", "不确定"]},
+        "focus": {"enum": ["充分", "不足", "不确定"]},
+        "exposure": {"enum": ["可接受", "过曝", "欠曝", "不确定"]},
+        "color_fidelity": {"enum": ["可接受", "疑似失真", "不确定"]},
+        "occlusion": {"enum": ["无明显遮挡", "部分遮挡", "严重遮挡", "不确定"]},
+        "reason": {"type": "string"}
+      }
+    },
+    "observation_summary": {"type": "string"},
+    "primary_grade_prediction": {"enum": ["Ⅰ度", "浅Ⅱ度", "深Ⅱ度", "Ⅲ度", "不确定"]},
+    "grade_confidence": {"type": "number", "minimum": 0, "maximum": 1},
+    "mixed_depth_flag": {"enum": ["是", "否", "不确定"]},
+    "uncertainty_reason": {"type": "string"},
+    "visual_features": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["basal_color", "blister_state", "wound_texture", "vascular_sign", "hair_follicle_status", "edge_characteristics", "exudation", "surrounding_reaction"],
+      "properties": {
+        "basal_color": {"$ref": "#/$defs/basal"},
+        "blister_state": {"$ref": "#/$defs/blister"},
+        "wound_texture": {"$ref": "#/$defs/texture"},
+        "vascular_sign": {"$ref": "#/$defs/vascular"},
+        "hair_follicle_status": {"$ref": "#/$defs/hair"},
+        "edge_characteristics": {"$ref": "#/$defs/edge"},
+        "exudation": {"$ref": "#/$defs/exudation"},
+        "surrounding_reaction": {"$ref": "#/$defs/surrounding"}
+      }
+    }
+  },
+  "$defs": {
+    "base_feature": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "detail", "confidence"],
+      "properties": {
+        "value": {"type": "string"},
+        "detail": {"type": "string"},
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1}
+      }
+    },
+    "basal": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["鲜红", "红白相间", "苍白", "蜡黄", "焦黄", "炭化", "不确定"]}}}]},
+    "blister": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["无水疱", "大水疱薄壁", "小水疱厚壁", "疱壁剥脱", "不确定"]}}}]},
+    "texture": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["柔软湿润", "湿韧", "皮革样", "焦痂", "不确定"]}}}]},
+    "vascular": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["点状充血", "栓塞血管", "无可见血管", "不确定"]}}}]},
+    "hair": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["清晰", "模糊", "消失", "不确定"]}}}]},
+    "edge": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["锐利", "移行模糊", "潜行", "不确定"]}}}]},
+    "exudation": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["多量浆液", "少量黏稠", "干燥无渗出", "不确定"]}}}]},
+    "surrounding": {"allOf": [{"$ref": "#/$defs/base_feature"}, {"properties": {"value": {"enum": ["红肿明显", "正常", "轻度反应", "不确定"]}}}]}
+  }
+}
+

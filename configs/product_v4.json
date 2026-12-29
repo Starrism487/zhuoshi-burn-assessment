@@ -1,0 +1,13 @@
+{
+  "version": "4.0.0",
+  "brand": "灼识",
+  "preview_max_width": 480,
+  "preview_max_height": 500,
+  "history_limit": 100,
+  "similarity_display_high": 0.85,
+  "similarity_display_medium": 0.65,
+  "allow_paid_analysis": false,
+  "public_pages": ["首页", "图像辅助分析", "历史分析记录", "了解陶氏外治法", "使用帮助"],
+  "maintenance_pages": ["系统状态", "病例库管理", "标签管理", "图像与数据导入", "知识库管理", "模型与API配置", "提示词版本", "检索库状态", "系统运行日志", "错误日志", "缓存管理", "数据备份"],
+  "audit_pages": ["研究快照", "实验与指标", "逐例追溯", "冻结文件核验", "研究资料索引"]
+}
